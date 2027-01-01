@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydra Verse Chat</title>
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside id="sidebar">
+        <h1><img src="images/Hydra Verse.png" alt="Hydra Verse" class="logo"></h1>
+        <button type="button" id="new-chat" class="primary">+ New chat</button>
+        <nav id="history" aria-label="Chat history"></nav>
+
+        <div class="profile">
+            <div id="profile-menu" hidden>
+                <a href="index.html">Home</a>
+                <button type="button" id="open-settings">Profile settings</button>
+            </div>
+            <button type="button" id="profile-button" aria-expanded="false">
+                <span class="avatar" id="avatar"></span>
+                <span>
+                    <strong id="profile-name"></strong>
+                    <small id="profile-username"></small>
+                </span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Chat -->
+    <div class="chat">
+        <button type="button" id="menu-button" aria-label="Open sidebar">&#9776;</button>
+        <main id="messages" aria-live="polite"></main>
+        <form id="chat-form">
+            <textarea id="input" rows="1" placeholder="Ask Hydra anything" aria-label="Your message"></textarea>
+            <button type="submit" class="primary">Send</button>
+        </form>
+    </div>
+
+    <!-- Profile settings popup -->
+    <dialog id="settings">
+        <form id="settings-form">
+            <h2>Profile settings</h2>
+            <span class="avatar large" id="preview"></span>
+            <label>Profile picture <input type="file" id="picture" accept="image/*"></label>
+            <label>Name <input type="text" id="name" maxlength="30" required></label>
+            <label>Username <input type="text" id="username" maxlength="20" pattern="[A-Za-z0-9_.]+" title="Letters, numbers, _ and . only" required></label>
+            <div class="actions">
+                <button type="button" id="cancel">Cancel</button>
+                <button type="submit" class="primary">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="chat.js"></script>
+</body>
+</html>

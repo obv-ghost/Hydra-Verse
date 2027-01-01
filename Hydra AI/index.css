@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background: linear-gradient(120deg, #16d9e8, #6366f1, #c084fc);
+    background-size: 300% 300%;
+    animation: aurora 15s ease infinite;
+    font-family: 'Inter', sans-serif;
+    color: #F8FAFC;
+    font-size: 16px;
+
+}
+@keyframes aurora {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1%;
+    position: relative;
+}
+nav img {
+    height: 100px;
+    position: absolute;
+    left: 1%;
+    animation: logoGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes logoGlow {
+    from {
+        filter: drop-shadow(0 0 3px #3936f7);
+    }
+    to {
+        filter: drop-shadow(0 0 15px #ff00ea);
+    }
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 12px 25px;
+    border: 1px solid;
+    border-radius: 30px;
+    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.2);
+    scale: calc(120%);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.2);
+    
+}
+.nav-button {
+    position: absolute;
+    right: 5%;
+    border: 1px solid;
+    border-radius: 50px;
+    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.2);
+    color: #F8FAFC;
+    padding: 12px 15px ;
+    text-decoration: none;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.2);
+}
+.nav-button:hover{
+    background: rgba(3, 0, 185, 0.26);
+}
+.nav-links a {
+    color: #F8FAFC;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+.nav-links a:hover{
+    color: #0300b9;
+}
+.head{
+  text-align: center;
+  padding: 8%;
+  position: relative;
+  z-index: 1;
+}
+.head::before {
+    content: "";
+    position: absolute;
+    width: 70%;
+    height: 50%;
+    background: linear-gradient(90deg, rgb(0, 26, 255), rgb(240, 59, 240));
+    filter: blur(100px);
+    opacity: 0.7;
+    top: 25%;
+    left: 15%;
+    z-index: -1;
+}
+
+.head h1 {
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #FFFFFF;
+    text-shadow: 0 0 15px rgb(32, 32, 32);
+}
+
+.head h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #E0E7FF;
+}
+
+.head p {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #F1F5F9;
+}
+
+.btn {
+    color: #FFFFFF;
+    border: 1px solid;
+    border-radius: 30px;
+    padding: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.2);
+}
+.btn:hover{
+  background: rgba(3, 0, 185, 0.26);
+}
+.capability {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 5% ;
+    text-shadow: 0 0 15px rgb(32, 32, 32);
+    
+}
+.capabilities_container{
+    display: flex;
+    gap: 30px ;
+    padding: 5%;
+}
+.capabilities_box{
+    display: flex;
+    flex-wrap: wrap;
+    border: 1px solid;
+    border-radius: 30px;
+    width: 100%;
+    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.2);
+    text-align: left;
+    padding: 2%;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.1); 
+    
+}
+.capabilities_box img{
+    height: 50px;
+    filter: drop-shadow(0 0 20px rgb(255, 0, 179));
+
+}
+.partner {
+    display: flex;
+    align-items: center;
+    padding: 1%;
+    border-top: 1px solid;
+    border-bottom: 1px solid;
+}
+
+.partner marquee {
+    display: flex;
+    align-items: center;
+}
+
+.partner h2 {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0 20px 0 0;
+    text-shadow: 0 0 15px rgb(32, 32, 32);
+}
+
+.partner img {
+    height: 70px;
+    width: auto;
+    display: inline-block;
+    vertical-align: middle;
+}
+.queries{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 5% ; 
+    text-shadow: 0 0 15px rgb(32, 32, 32);
+}
+.questions {
+    border: 1px solid;
+    border-radius: 30px;
+    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.2);
+    width: 80%;
+    max-width: 900px;
+    padding: 5px 15px;
+    margin-bottom: 15px;
+    text-align: left;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.questions summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+}
+
+.questions summary::-webkit-details-marker {
+    display: none;
+}
+
+.questions .icon {
+    color: #263449;
+    font-size: 25px;
+    padding: 10px;
+    transition: transform 0.2s;
+}
+
+.questions[open] .icon {
+    transform: rotate(45deg);
+}
+
+.questions .answer {
+    padding: 0 0 15px 0;
+    margin: 0;
+}
+.questions[open] .answer {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid;
+    padding: 20px ;
+}
+.footer a{
+    background: transparent ;
+    color: cyan;
+    border: none;
+    border-radius:10px ;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* Intro */
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: #000;
+    transition: opacity 1s ease, visibility 1s;
+}
+#intro video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+#intro.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+html:has(#intro:not(.hide)) {
+    overflow: hidden;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    nav {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    nav img {
+        position: static;
+        height: 60px;
+    }
+    .nav-button {
+        position: static;
+    }
+    .nav-links {
+        order: 3;
+        flex-basis: 100%;
+        justify-content: center;
+        scale: 1;
+    }
+    .capabilities_container {
+        flex-direction: column;
+        padding: 5% 0;
+    }
+    .head h1 {
+        font-size: 36px;
+    }
+    .footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

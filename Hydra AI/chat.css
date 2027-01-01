@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+[hidden] {
+    display: none !important;
+}
+body {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    font: 15px 'Inter', sans-serif;
+    color: #F8FAFC;
+    background: linear-gradient(120deg, #0f172a, #312e81, #581c87) fixed;
+}
+button, input, textarea {
+    font: inherit;
+    color: inherit;
+}
+button {
+    background: none;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+.primary {
+    padding: 10px 18px;
+    font-weight: 600;
+    background: #4f46e5;
+}
+.primary:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* Shared glass style */
+#sidebar, main, #chat-form {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Sidebar ---------- */
+#sidebar {
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+}
+h1 {
+    font-size: 18px;
+}
+#history {
+    flex: 1;
+    overflow-y: auto;
+}
+#history .title, #profile-menu a, #profile-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    text-align: left;
+    text-decoration: none;
+    color: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#history .row:hover, #history .active,
+#profile-menu a:hover, #profile-menu button:hover, #profile-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+#history .row {
+    display: flex;
+    align-items: center;
+    border-radius: 12px;
+}
+#history .title {
+    flex: 1;
+    min-width: 0;
+}
+.delete {
+    padding: 6px 12px;
+    font-size: 18px;
+    color: #C7D2FE;
+}
+.delete:hover {
+    color: #FCA5A5;
+}
+
+/* ---------- Profile ---------- */
+.profile {
+    position: relative;
+}
+#profile-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 8px;
+    text-align: left;
+}
+#profile-button small {
+    display: block;
+    color: #C7D2FE;
+}
+#profile-menu {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    width: 100%;
+    padding: 6px;
+    border-radius: 14px;
+    background: #1e1b4b;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-weight: 700;
+    background: #4f46e5 center / cover;
+}
+.avatar.large {
+    width: 80px;
+    height: 80px;
+    font-size: 28px;
+    align-self: center;
+}
+
+/* ---------- Chat ---------- */
+.chat {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+main {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+}
+.message {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.bot {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.15);
+}
+.user {
+    align-self: flex-end;
+    background: #4f46e5;
+}
+#chat-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 10px;
+}
+textarea {
+    flex: 1;
+    resize: none;
+    padding: 10px;
+    background: transparent;
+    border: none;
+}
+textarea::placeholder {
+    color: #C7D2FE;
+}
+#menu-button {
+    display: none;
+}
+
+/* ---------- Settings popup ---------- */
+dialog {
+    margin: auto;
+    width: min(360px, 92vw);
+    padding: 24px;
+    color: #F8FAFC;
+    background: #1e1b4b;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+}
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+#settings-form, #settings-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+#settings-form {
+    gap: 14px;
+}
+#settings-form input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+}
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+    #sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 10;
+        background: #1e1b4b;
+        border-radius: 0 20px 20px 0;
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.25s, visibility 0.25s;
+    }
+    #sidebar.open {
+        transform: none;
+        visibility: visible;
+    }
+    #menu-button {
+        display: block;
+        align-self: flex-start;
+        padding: 6px 12px;
+        font-size: 20px;
+    }
+}
+
+/* ---------- Logo ---------- */
+.logo {
+    display: block;
+    height: 60px;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0 auto;
+}
